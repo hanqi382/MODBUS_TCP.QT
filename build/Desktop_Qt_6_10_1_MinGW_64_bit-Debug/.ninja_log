@@ -1,0 +1,21 @@
+# ninja log v6
+1904	2125	7884676423969903	DEMO0.exe	8feebe4aedfbbc09
+103	698	7884676410767267	F:/project/computer/c/QT/DEMO0/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/DEMO0_autogen/timestamp	5e1abfe6ba6afe90
+103	698	7884676410767267	DEMO0_autogen/timestamp	5e1abfe6ba6afe90
+5	132	7884677593202543	F:/project/computer/c/QT/DEMO0/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/CMakeFiles/cmake.verify_globs	cf84f37c6b8f7c83
+717	1903	7884676412097270	CMakeFiles/DEMO0.dir/mainwindow.cpp.obj	197567d9e5f0036b
+103	698	7884676410767267	DEMO0_autogen/mocs_compilation.cpp	5e1abfe6ba6afe90
+698	1901	7884676411907266	CMakeFiles/DEMO0.dir/DEMO0_autogen/mocs_compilation.cpp.obj	cbee865f687b986
+103	698	7884676410767267	F:/project/computer/c/QT/DEMO0/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/DEMO0_autogen/mocs_compilation.cpp	5e1abfe6ba6afe90
+708	1904	7884676412007271	CMakeFiles/DEMO0.dir/main.cpp.obj	c1527b803e402712
+114	2077	7885203975638300	build.ninja	c0a35bf272d75829
+8	106	7885523448697729	F:/project/computer/c/QT/DEMO0/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/CMakeFiles/cmake.verify_globs	cf84f37c6b8f7c83
+125	10675	7885523554567134	DEMO0_autogen/timestamp	5e1abfe6ba6afe90
+125	10675	7885523554567134	DEMO0_autogen/mocs_compilation.cpp	5e1abfe6ba6afe90
+125	10675	7885523554567134	F:/project/computer/c/QT/DEMO0/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/DEMO0_autogen/timestamp	5e1abfe6ba6afe90
+125	10675	7885523554567134	F:/project/computer/c/QT/DEMO0/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/DEMO0_autogen/mocs_compilation.cpp	5e1abfe6ba6afe90
+10676	52853	7885523555379119	CMakeFiles/DEMO0.dir/DEMO0_autogen/mocs_compilation.cpp.obj	e975277daae68396
+10685	52888	7885523555469205	CMakeFiles/DEMO0.dir/main.cpp.obj	b7440365f345d683
+10695	53133	7885523555563371	CMakeFiles/DEMO0.dir/mainwindow.cpp.obj	83cd08a38b3fc8b
+53133	63574	7885523979951003	DEMO0.exe	fd158a601a892a01
+7	110	7885527461637689	F:/project/computer/c/QT/DEMO0/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/CMakeFiles/cmake.verify_globs	cf84f37c6b8f7c83
