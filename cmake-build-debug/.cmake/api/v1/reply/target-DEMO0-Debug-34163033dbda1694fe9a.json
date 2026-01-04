@@ -477,11 +477,11 @@
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 0,
-			"id" : "DEMO0_autogen::@6890427a1f51a3e7e1df"
+			"id" : "DEMO0_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
 		},
 		{
-			"id" : "DEMO0_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
+			"backtrace" : 0,
+			"id" : "DEMO0_autogen::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "DEMO0::@6890427a1f51a3e7e1df",

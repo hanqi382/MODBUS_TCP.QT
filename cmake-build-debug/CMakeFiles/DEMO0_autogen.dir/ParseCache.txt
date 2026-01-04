@@ -219,6 +219,8 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QRect
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QSize
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QSizeF
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QString
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QTime
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q17memory.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q20functional.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q20iterator.h
@@ -244,6 +246,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearrayalgorithms.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearraylist.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearrayview.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcalendar.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qchar.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcheckedint_impl.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcompare.h
@@ -261,6 +264,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreevent.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdarwinhelpers.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatastream.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatetime.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdeadlinetimer.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdebug.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qendian.h
@@ -430,6 +434,6 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtWidgets/qwidget.h
  mdp:F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/moc_predefs.h
  mdp:F:/project/computer/c/QT/DEMO0/mainwindow.h
-F:/project/computer/c/QT/DEMO0/main.cpp
 F:/project/computer/c/QT/DEMO0/mainwindow.cpp
  uic:./ui_mainwindow.h
+F:/project/computer/c/QT/DEMO0/main.cpp

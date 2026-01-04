@@ -218,6 +218,8 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QRect \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QSize \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QSizeF \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QString \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QTime \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q17memory.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q20functional.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q20iterator.h \
@@ -243,6 +245,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearraylist.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearrayview.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qcalendar.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qchar.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcheckedint_impl.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcompare.h \
@@ -260,6 +263,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreevent.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatastream.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatetime.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qdeadlinetimer.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qdebug.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qendian.h \

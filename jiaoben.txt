@@ -1,0 +1,4 @@
+connect
+write 01 02
+write 03 05
+read 01 03

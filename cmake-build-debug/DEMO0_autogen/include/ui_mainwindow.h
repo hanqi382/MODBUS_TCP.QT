@@ -26,9 +26,13 @@ class Ui_MainWindow
 public:
     QWidget *centralwidget;
     QPushButton *pushButton;
-    QPushButton *fsButton;
     QPlainTextEdit *xiaoxi;
     QTextEdit *line_text;
+    QPushButton *readtext;
+    QTextEdit *lineEditPath;
+    QPlainTextEdit *text;
+    QPushButton *Save;
+    QPushButton *jbbut;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -42,15 +46,27 @@ public:
         pushButton = new QPushButton(centralwidget);
         pushButton->setObjectName("pushButton");
         pushButton->setGeometry(QRect(40, 420, 141, 31));
-        fsButton = new QPushButton(centralwidget);
-        fsButton->setObjectName("fsButton");
-        fsButton->setGeometry(QRect(320, 420, 111, 31));
         xiaoxi = new QPlainTextEdit(centralwidget);
         xiaoxi->setObjectName("xiaoxi");
         xiaoxi->setGeometry(QRect(40, 130, 391, 201));
         line_text = new QTextEdit(centralwidget);
         line_text->setObjectName("line_text");
         line_text->setGeometry(QRect(40, 360, 391, 31));
+        readtext = new QPushButton(centralwidget);
+        readtext->setObjectName("readtext");
+        readtext->setGeometry(QRect(480, 410, 111, 31));
+        lineEditPath = new QTextEdit(centralwidget);
+        lineEditPath->setObjectName("lineEditPath");
+        lineEditPath->setGeometry(QRect(470, 360, 391, 31));
+        text = new QPlainTextEdit(centralwidget);
+        text->setObjectName("text");
+        text->setGeometry(QRect(470, 20, 391, 321));
+        Save = new QPushButton(centralwidget);
+        Save->setObjectName("Save");
+        Save->setGeometry(QRect(760, 420, 83, 26));
+        jbbut = new QPushButton(centralwidget);
+        jbbut->setObjectName("jbbut");
+        jbbut->setGeometry(QRect(280, 420, 141, 31));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -69,7 +85,9 @@ public:
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         pushButton->setText(QCoreApplication::translate("MainWindow", "\345\217\221\351\200\201", nullptr));
-        fsButton->setText(QCoreApplication::translate("MainWindow", "\350\277\236\346\216\245PLC", nullptr));
+        readtext->setText(QCoreApplication::translate("MainWindow", "\350\256\276\347\275\256\350\267\257\345\276\204", nullptr));
+        Save->setText(QCoreApplication::translate("MainWindow", "Save", nullptr));
+        jbbut->setText(QCoreApplication::translate("MainWindow", "\350\204\232\346\234\254\346\211\247\350\241\214", nullptr));
     } // retranslateUi
 
 };
