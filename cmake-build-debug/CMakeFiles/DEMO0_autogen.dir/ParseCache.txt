@@ -214,13 +214,25 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/IDE/Jetbrains/CLion/bin/mingw/x86_64-w64-mingw32/include/time.h
  mdp:F:/IDE/Jetbrains/CLion/bin/mingw/x86_64-w64-mingw32/include/vadefs.h
  mdp:F:/IDE/Jetbrains/CLion/bin/mingw/x86_64-w64-mingw32/include/wchar.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QFlags
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QIODevice
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QJsonDocument
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QJsonObject
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QList
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QMetaType
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QObject
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QPair
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QRect
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QSharedDataPointer
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QSize
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QSizeF
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QStack
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QString
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QTime
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QTimer
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QUrl
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QVariant
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/QVector
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q17memory.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q20functional.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q20iterator.h
@@ -229,6 +241,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q20utility.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q23type_traits.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q23utility.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/q26numeric.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qabstracteventdispatcher.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qalgorithms.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qalloc.h
@@ -247,6 +260,8 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearraylist.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearrayview.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcalendar.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcborcommon.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcborvalue.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qchar.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcheckedint_impl.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcompare.h
@@ -262,6 +277,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreapplication.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreapplication_platform.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreevent.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qcryptographichash.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdarwinhelpers.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatastream.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatetime.h
@@ -284,6 +300,10 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qiodevicebase.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qiterable.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qiterator.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsondocument.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsonobject.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsonparseerror.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsonvalue.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qline.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qlist.h
@@ -294,6 +314,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qmargins.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qmath.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qmetacontainer.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qmetaobject.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qmetatype.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qminmax.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qnamespace.h
@@ -309,6 +330,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qprocessordetection.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qrect.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qrefcount.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qregularexpression.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qscopedpointer.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qscopeguard.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qset.h
@@ -318,6 +340,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qsharedpointer_impl.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qsize.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qspan.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qstack.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qstdlibdetection.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qstring.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qstringalgorithms.h
@@ -344,6 +367,7 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtenvironmentvariables.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtextstream.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtformat_impl.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtimer.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtmetamacros.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtnoop.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtpreprocessorsupport.h
@@ -356,8 +380,10 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qtypes.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qurl.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qutf8stringview.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/quuid.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qvariant.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qvarlengtharray.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qvector.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qversiontagging.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qxptype_traits.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtCore/qyieldcpu.h
@@ -409,6 +435,27 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtGui/qvectornd.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtGui/qwindowdefs.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QNetworkAccessManager
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QNetworkReply
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QNetworkRequest
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QSslConfiguration
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qabstractsocket.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qhostaddress.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qhttpheaders.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qnetworkaccessmanager.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qnetworkreply.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qnetworkrequest.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qssl.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslcertificate.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslconfiguration.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslerror.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslsocket.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtcpsocket.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtnetwork-config.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtnetworkexports.h
+ mdp:F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtnetworkglobal.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtSerialBus/QModbusTcpClient
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtSerialBus/qmodbusclient.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtSerialBus/qmodbusdataunit.h

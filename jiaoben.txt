@@ -1,4 +1,9 @@
+setip 127.0.0.1
 connect
-write 01 02
-write 03 05
-read 01 03
+set ver 0
+
+while 1
+    add ver 1 ver
+    write 0 ver
+    delay 1000
+endwhile

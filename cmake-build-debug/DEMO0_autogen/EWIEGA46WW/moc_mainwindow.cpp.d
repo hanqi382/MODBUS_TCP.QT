@@ -213,13 +213,25 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/IDE/Jetbrains/CLion/bin/mingw/x86_64-w64-mingw32/include/time.h \
   F:/IDE/Jetbrains/CLion/bin/mingw/x86_64-w64-mingw32/include/vadefs.h \
   F:/IDE/Jetbrains/CLion/bin/mingw/x86_64-w64-mingw32/include/wchar.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QFlags \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QIODevice \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QJsonDocument \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QJsonObject \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QList \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QMetaType \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QObject \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QPair \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QRect \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QSharedDataPointer \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QSize \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QSizeF \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QStack \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QString \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/QTime \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QTimer \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QUrl \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QVariant \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/QVector \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q17memory.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q20functional.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q20iterator.h \
@@ -228,6 +240,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q20utility.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q23type_traits.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/q23utility.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/q26numeric.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qabstracteventdispatcher.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qalgorithms.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qalloc.h \
@@ -246,6 +259,8 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearraylist.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qbytearrayview.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcalendar.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qcborcommon.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qcborvalue.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qchar.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcheckedint_impl.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcompare.h \
@@ -261,6 +276,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreapplication.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreapplication_platform.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qcoreevent.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qcryptographichash.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qdarwinhelpers.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatastream.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qdatetime.h \
@@ -283,6 +299,10 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qiodevicebase.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qiterable.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qiterator.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsondocument.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsonobject.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsonparseerror.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qjsonvalue.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qlatin1stringview.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qline.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qlist.h \
@@ -293,6 +313,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qmargins.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qmath.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qmetacontainer.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qmetaobject.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qmetatype.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qminmax.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qnamespace.h \
@@ -308,6 +329,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qprocessordetection.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qrect.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qrefcount.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qregularexpression.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qscopedpointer.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qscopeguard.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qset.h \
@@ -317,6 +339,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qsharedpointer_impl.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qsize.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qspan.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qstack.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qstdlibdetection.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qstring.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qstringalgorithms.h \
@@ -343,6 +366,7 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qtenvironmentvariables.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qtextstream.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qtformat_impl.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qtimer.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qtmetamacros.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qtnoop.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qtpreprocessorsupport.h \
@@ -355,8 +379,10 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qtypes.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qurl.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qutf8stringview.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/quuid.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qvariant.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qvarlengtharray.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtCore/qvector.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qversiontagging.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qxptype_traits.h \
   F:/path/QT/6.10.1/mingw_64/include/QtCore/qyieldcpu.h \
@@ -408,6 +434,27 @@ F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/EWIEGA46WW/moc_ma
   F:/path/QT/6.10.1/mingw_64/include/QtGui/qvectornd.h \
   F:/path/QT/6.10.1/mingw_64/include/QtGui/qwindowdefs.h \
   F:/path/QT/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QNetworkAccessManager \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QNetworkReply \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QNetworkRequest \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QSslConfiguration \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qabstractsocket.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qhostaddress.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qhttpheaders.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qnetworkreply.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qnetworkrequest.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qssl.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslcertificate.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslconfiguration.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslerror.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qsslsocket.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtcpsocket.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtnetwork-config.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtnetworkexports.h \
+  F:/path/QT/6.10.1/mingw_64/include/QtNetwork/qtnetworkglobal.h \
   F:/path/QT/6.10.1/mingw_64/include/QtSerialBus/QModbusTcpClient \
   F:/path/QT/6.10.1/mingw_64/include/QtSerialBus/qmodbusclient.h \
   F:/path/QT/6.10.1/mingw_64/include/QtSerialBus/qmodbusdataunit.h \
