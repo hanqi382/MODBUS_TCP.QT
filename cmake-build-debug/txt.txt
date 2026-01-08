@@ -1,0 +1,5 @@
+set coil0_val 0
+read_di 0 coil0_val
+if coil0_val == 1
+
+endif

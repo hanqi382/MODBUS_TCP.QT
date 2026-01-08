@@ -63,16 +63,25 @@ void MainWindow::print()
     qDebug() <<"hello";
 }
 
+// 先确保在MainWindow类中声明了writeCoil函数（mainwindow.h）
+// void writeCoil(int coilAddress, bool value);
+
 void MainWindow::input()
 {
-    QString text = ui->line_text->toPlainText();
+    QString text = ui->line_text->toPlainText().trimmed(); // 去除首尾空格，避免空指令
+    if (text.isEmpty()) { // 空输入直接返回
+        plainTextEdit->appendPlainText("警告：输入指令不能为空！");
+        return;
+    }
+
     TEXT += text + "\n";
     plainTextEdit->setPlainText(TEXT);
 
+    // AI指令处理
     if (text.startsWith("ai ")) {
         QString aiPrompt = text.mid(3).trimmed();
         if (aiPrompt.isEmpty()) {
-            plainTextEdit->appendPlainText("警告：AI需求不能为空！格式示例：ai 生成连接PLC后读取地址0的1个寄存器");
+            plainTextEdit->appendPlainText("警告：AI需求不能为空！格式示例：ai 生成连接AB PLC后写入线圈地址0为1");
         } else {
             callAiApiGenerateScript(aiPrompt);
         }
@@ -80,32 +89,114 @@ void MainWindow::input()
         return;
     }
 
+    // 连接PLC指令
     if (text == "connect") {
         connectToPLC();
     }
-    else if (text.startsWith("read")) {
-        QStringList parts = text.split(" ");
+        // 读取保持寄存器指令
+    else if (text.startsWith("read ")) { // 加空格避免匹配read_to等指令
+        QStringList parts = text.split(" ", Qt::SkipEmptyParts); // 跳过空元素，兼容多空格
         if (parts.size() == 3) {
-            int start = parts[1].toInt();
-            int count = parts[2].toInt();
-            readIO(start, count);
-        }
-    }else if(text.startsWith("setip")){
-        IP = text.mid(6);
-        plainTextEdit->appendPlainText("IP已更新为: " + IP);
-    }else if(text.startsWith("write")){
-        QStringList parts = text.split(" ");
-        if (parts.size() == 3) {
-            bool ok1,ok2;
+            bool ok1, ok2;
             int start = parts[1].toInt(&ok1);
-            int value = parts[2].toInt(&ok2);
-            if (ok1&ok2){
-                QVector<quint16> values;
-                values.append(static_cast<quint16>(value));
-                writeIO(start,values);
+            int count = parts[2].toInt(&ok2);
+            if (ok1 && ok2 && start >= 0 && count > 0) { // 增加地址和数量合法性检查
+                readIO(start, count);
+            } else {
+                plainTextEdit->appendPlainText("错误：read指令参数无效！格式：read 起始地址(≥0) 数量(>0)");
             }
+        } else {
+            plainTextEdit->appendPlainText("错误：read指令格式错误！正确格式：read 起始地址 数量（如 read 0 1）");
         }
     }
+        // ========== 新增：手动输入read_di指令 ==========
+    else if (text.startsWith("read_di ")) {
+        QStringList parts = text.split(" ", Qt::SkipEmptyParts);
+        if (parts.size() == 3) {
+            bool ok1, ok2;
+            int start = parts[1].toInt(&ok1);
+            int count = parts[2].toInt(&ok2);
+            if (ok1 && ok2 && start >= 0 && count > 0) {
+                readDiscreteInput(start, count);
+            } else {
+                plainTextEdit->appendPlainText("错误：read_di指令参数无效！格式：read_di 起始地址(≥0) 数量(>0)");
+            }
+        } else {
+            plainTextEdit->appendPlainText("错误：read_di指令格式错误！正确格式：read_di 起始地址 数量（如 read_di 0 1）");
+        }
+    }
+        // ========== 新增：手动输入read_coil指令 ==========
+    else if (text.startsWith("read_coil ")) {
+        QStringList parts = text.split(" ", Qt::SkipEmptyParts);
+        if (parts.size() == 3) {
+            bool ok1, ok2;
+            int start = parts[1].toInt(&ok1);
+            int count = parts[2].toInt(&ok2);
+            if (ok1 && ok2 && start >= 0 && count > 0) {
+                readCoil(start, count);
+            } else {
+                plainTextEdit->appendPlainText("错误：read_coil指令参数无效！格式：read_coil 起始地址(≥0) 数量(>0)");
+            }
+        } else {
+            plainTextEdit->appendPlainText("错误：read_coil指令格式错误！正确格式：read_coil 起始地址 数量（如 read_coil 0 1）");
+        }
+    }
+        // 设置IP指令
+    else if (text.startsWith("setip ")) { // 加空格避免匹配setipxxx等错误指令
+        QString ipStr = text.mid(6).trimmed(); // 去除IP前后空格
+        if (!ipStr.isEmpty()) {
+            IP = ipStr;
+            // 同步更新modbusClient的IP，无需重新连接即可生效
+            if (modbusClient) {
+                modbusClient->setConnectionParameter(QModbusDevice::NetworkAddressParameter, IP);
+            }
+            plainTextEdit->appendPlainText("IP已更新为: " + IP);
+        } else {
+            plainTextEdit->appendPlainText("错误：setip指令参数无效！格式：setip PLC_IP（如 setip 192.168.1.100）");
+        }
+    }
+        // 写入保持寄存器指令（针对寄存器，非物理IO）
+    else if (text.startsWith("write ")) { // 加空格避免匹配write_coil等指令
+        QStringList parts = text.split(" ", Qt::SkipEmptyParts);
+        if (parts.size() == 3) {
+            bool ok1, ok2;
+            int start = parts[1].toInt(&ok1);
+            int value = parts[2].toInt(&ok2);
+            if (ok1 && ok2 && start >= 0) { // 地址合法性检查
+                QVector<quint16> values;
+                values.append(static_cast<quint16>(value));
+                writeIO(start, values);
+            } else {
+                plainTextEdit->appendPlainText("错误：write指令参数无效！格式：write 起始地址(≥0) 整数值");
+            }
+        } else {
+            plainTextEdit->appendPlainText("错误：write指令格式错误！正确格式：write 起始地址 数值（如 write 0 100）");
+        }
+    }
+        // 新增：写入线圈指令（控制AB PLC物理IO）
+    else if (text.startsWith("write_coil ")) {
+        QStringList parts = text.split(" ", Qt::SkipEmptyParts);
+        if (parts.size() == 3) {
+            bool ok1, ok2;
+            int coilAddr = parts[1].toInt(&ok1);
+            int coilValue = parts[2].toInt(&ok2);
+            // 线圈地址≥0，值只能是0或1
+            if (ok1 && ok2 && coilAddr >= 0 && (coilValue == 0 || coilValue == 1)) {
+                writeCoil(coilAddr, coilValue == 1);
+            } else {
+                plainTextEdit->appendPlainText("错误：write_coil指令参数无效！地址≥0，值只能是0或1");
+            }
+        } else {
+            plainTextEdit->appendPlainText("错误：write_coil指令格式错误！正确格式：write_coil 线圈地址 0/1（如 write_coil 0 1）");
+        }
+    }
+        // 未知指令提示
+    else {
+        plainTextEdit->appendPlainText("错误：未知指令！支持的指令：connect、setip、read、read_di、read_coil、write、write_coil、ai");
+    }
+
+    // 清空输入框（除AI指令外，其他指令执行后清空）
+    ui->line_text->clear();
 }
 
 void MainWindow::connectToPLC()
@@ -250,7 +341,7 @@ void MainWindow::on_pushButton_Start_clicked()
 }
 
 void MainWindow::execSingleLine() {
-    // 延迟逻辑（原有不变）
+    // 延迟逻辑
     if (isInDelay) {
         remainingDelayMs -= execTimer->interval();
         if (remainingDelayMs <= 0) {
@@ -258,7 +349,8 @@ void MainWindow::execSingleLine() {
             remainingDelayMs = 0;
             plainTextEdit->appendPlainText("=== 延迟结束，恢复脚本执行 ===");
         } else {
-            plainTextEdit->appendPlainText("延迟中，剩余时间：" + QString::number(remainingDelayMs) + " ms");
+            // 注释掉频繁的延迟日志，避免刷屏
+            // plainTextEdit->appendPlainText("延迟中，剩余时间：" + QString::number(remainingDelayMs) + " ms");
             return;
         }
     }
@@ -271,10 +363,10 @@ void MainWindow::execSingleLine() {
         isInDelay = false;
         remainingDelayMs = 0;
         isInInfiniteLoop = false;
-        ifBlockStack.clear();    // 清空栈
+        ifBlockStack.clear();
         whileBlockStack.clear();
         execTimer->stop();
-        ui->xiaoxi->appendPlainText("=== 脚本执行完成 ===");
+        plainTextEdit->appendPlainText("=== 脚本执行完成 ===");
         currentPos = 0;
         return;
     }
@@ -303,25 +395,16 @@ void MainWindow::execSingleLine() {
         cmdKey = cmdParts.first();
     }
 
-    // ========== 1. delay指令（原有不变） ==========
-    if (cmdKey == "delay") {
-        if (cmdParts.size() == 2) {
-            bool ok;
-            int delayMs = cmdParts[1].toInt(&ok);
-            if (ok && delayMs > 0) {
-                isInDelay = true;
-                remainingDelayMs = delayMs;
-                plainTextEdit->appendPlainText("开始延迟：" + QString::number(delayMs) + " ms");
-            } else {
-                plainTextEdit->appendPlainText("错误：delay指令参数无效，需传入正整数毫秒数 - " + lineCmd);
-            }
-        } else {
-            plainTextEdit->appendPlainText("错误：delay指令格式无效，正确格式：delay 毫秒数（如 delay 1000）");
+    // ========== 通用辅助函数 ==========
+    auto getValue = [this](const QString &str) -> int {
+        if (scriptVars.contains(str)) {
+            return scriptVars[str];
         }
-        return;
-    }
+        bool ok;
+        int val = str.toInt(&ok);
+        return ok ? val : -1;
+    };
 
-    // ========== 2. 操作数解析辅助函数（原有不变） ==========
     auto getIntValue = [this](const QString &str) -> QPair<bool, int> {
         if (scriptVars.contains(str)) {
             return qMakePair(true, scriptVars[str]);
@@ -343,30 +426,26 @@ void MainWindow::execSingleLine() {
         return qMakePair(ok, val);
     };
 
-    // ========== 3. 整数算术指令（原有不变） ==========
-    if (cmdKey == "add") {
-        if (cmdParts.size() == 4) {
-            QString op1Str = cmdParts[1];
-            QString op2Str = cmdParts[2];
-            QString resVar = cmdParts[3];
-
-            auto op1 = getIntValue(op1Str);
-            auto op2 = getIntValue(op2Str);
-            if (op1.first && op2.first) {
-                int result = op1.second + op2.second;
-                scriptVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("整数加法成功：%1 + %2 = %3（存入变量 %4）")
-                                                       .arg(op1Str).arg(op2Str).arg(result).arg(resVar));
+    // ========== 1. 基础指令（delay/算术/赋值） ==========
+    if (cmdKey == "delay") {
+        if (cmdParts.size() == 2) {
+            bool ok;
+            int delayMs = cmdParts[1].toInt(&ok);
+            if (ok && delayMs > 0) {
+                isInDelay = true;
+                remainingDelayMs = delayMs;
+                plainTextEdit->appendPlainText("开始延迟：" + QString::number(delayMs) + " ms");
             } else {
-                plainTextEdit->appendPlainText("错误：add指令操作数无效（需为整数变量/整数常量） - " + lineCmd);
+                plainTextEdit->appendPlainText("错误：delay指令参数无效，需传入正整数毫秒数 - " + lineCmd);
             }
         } else {
-            plainTextEdit->appendPlainText("错误：add指令格式无效，正确格式：add 操作数1 操作数2 结果变量（如 add a 5 res）");
+            plainTextEdit->appendPlainText("错误：delay指令格式无效，正确格式：delay 毫秒数（如 delay 1000）");
         }
         return;
     }
 
-    if (cmdKey == "sub") {
+    // 整数算术指令
+    if (cmdKey == "add" || cmdKey == "sub" || cmdKey == "mul" || cmdKey == "div" || cmdKey == "mod") {
         if (cmdParts.size() == 4) {
             QString op1Str = cmdParts[1];
             QString op2Str = cmdParts[2];
@@ -375,95 +454,39 @@ void MainWindow::execSingleLine() {
             auto op1 = getIntValue(op1Str);
             auto op2 = getIntValue(op2Str);
             if (op1.first && op2.first) {
-                int result = op1.second - op2.second;
-                scriptVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("整数减法成功：%1 - %2 = %3（存入变量 %4）")
-                                                       .arg(op1Str).arg(op2Str).arg(result).arg(resVar));
-            } else {
-                plainTextEdit->appendPlainText("错误：sub指令操作数无效（需为整数变量/整数常量） - " + lineCmd);
-            }
-        } else {
-            plainTextEdit->appendPlainText("错误：sub指令格式无效，正确格式：sub 操作数1 操作数2 结果变量（如 sub b 3 res）");
-        }
-        return;
-    }
-
-    if (cmdKey == "mul") {
-        if (cmdParts.size() == 4) {
-            QString op1Str = cmdParts[1];
-            QString op2Str = cmdParts[2];
-            QString resVar = cmdParts[3];
-
-            auto op1 = getIntValue(op1Str);
-            auto op2 = getIntValue(op2Str);
-            if (op1.first && op2.first) {
-                int result = op1.second * op2.second;
-                scriptVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("整数乘法成功：%1 × %2 = %3（存入变量 %4）")
-                                                       .arg(op1Str).arg(op2Str).arg(result).arg(resVar));
-            } else {
-                plainTextEdit->appendPlainText("错误：mul指令操作数无效（需为整数变量/整数常量） - " + lineCmd);
-            }
-        } else {
-            plainTextEdit->appendPlainText("错误：mul指令格式无效，正确格式：mul 操作数1 操作数2 结果变量（如 mul a b res）");
-        }
-        return;
-    }
-
-    if (cmdKey == "div") {
-        if (cmdParts.size() == 4) {
-            QString op1Str = cmdParts[1];
-            QString op2Str = cmdParts[2];
-            QString resVar = cmdParts[3];
-
-            auto op1 = getIntValue(op1Str);
-            auto op2 = getIntValue(op2Str);
-            if (op1.first && op2.first) {
-                if (op2.second == 0) {
-                    plainTextEdit->appendPlainText("错误：div指令除数不能为0 - " + lineCmd);
-                    return;
+                int result = 0;
+                if (cmdKey == "add") result = op1.second + op2.second;
+                else if (cmdKey == "sub") result = op1.second - op2.second;
+                else if (cmdKey == "mul") result = op1.second * op2.second;
+                else if (cmdKey == "div") {
+                    if (op2.second == 0) {
+                        plainTextEdit->appendPlainText("错误：div指令除数不能为0 - " + lineCmd);
+                        return;
+                    }
+                    result = op1.second / op2.second;
                 }
-                int result = op1.second / op2.second;
-                scriptVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("整数除法成功：%1 ÷ %2 = %3（存入变量 %4，向下取整）")
-                                                       .arg(op1Str).arg(op2Str).arg(result).arg(resVar));
-            } else {
-                plainTextEdit->appendPlainText("错误：div指令操作数无效（需为整数变量/整数常量） - " + lineCmd);
-            }
-        } else {
-            plainTextEdit->appendPlainText("错误：div指令格式无效，正确格式：div 操作数1 操作数2 结果变量（如 div 10 3 res）");
-        }
-        return;
-    }
-
-    if (cmdKey == "mod") {
-        if (cmdParts.size() == 4) {
-            QString op1Str = cmdParts[1];
-            QString op2Str = cmdParts[2];
-            QString resVar = cmdParts[3];
-
-            auto op1 = getIntValue(op1Str);
-            auto op2 = getIntValue(op2Str);
-            if (op1.first && op2.first) {
-                if (op2.second == 0) {
-                    plainTextEdit->appendPlainText("错误：mod指令除数不能为0 - " + lineCmd);
-                    return;
+                else if (cmdKey == "mod") {
+                    if (op2.second == 0) {
+                        plainTextEdit->appendPlainText("错误：mod指令除数不能为0 - " + lineCmd);
+                        return;
+                    }
+                    result = op1.second % op2.second;
                 }
-                int result = op1.second % op2.second;
+
                 scriptVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("整数取模成功：%1 % %2 = %3（存入变量 %4，余数）")
-                                                       .arg(op1Str).arg(op2Str).arg(result).arg(resVar));
+                plainTextEdit->appendPlainText(QString("整数%1成功：%2 %3 %4 = %5（存入变量 %6）")
+                                                       .arg(cmdKey).arg(op1Str).arg(cmdKey).arg(op2Str).arg(result).arg(resVar));
             } else {
-                plainTextEdit->appendPlainText("错误：mod指令操作数无效（需为整数变量/整数常量） - " + lineCmd);
+                plainTextEdit->appendPlainText("错误：" + cmdKey + "指令操作数无效（需为整数变量/整数常量） - " + lineCmd);
             }
         } else {
-            plainTextEdit->appendPlainText("错误：mod指令格式无效，正确格式：mod 操作数1 操作数2 结果变量（如 mod 10 3 res）");
+            plainTextEdit->appendPlainText("错误：" + cmdKey + "指令格式无效，正确格式：" + cmdKey + " 操作数1 操作数2 结果变量（如 " + cmdKey + " a 5 res）");
         }
         return;
     }
 
-    // ========== 4. 浮点算术指令（原有不变） ==========
-    if (cmdKey == "add_float") {
+    // 浮点算术指令
+    if (cmdKey == "add_float" || cmdKey == "sub_float" || cmdKey == "mul_float" || cmdKey == "div_float") {
         if (cmdParts.size() == 4) {
             QString op1Str = cmdParts[1];
             QString op2Str = cmdParts[2];
@@ -472,90 +495,31 @@ void MainWindow::execSingleLine() {
             auto op1 = getFloatValue(op1Str);
             auto op2 = getFloatValue(op2Str);
             if (op1.first && op2.first) {
-                double result = op1.second + op2.second;
-                scriptFloatVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("浮点加法成功：%1 + %2 = %3（存入变量 %4，保留2位小数）")
-                                                       .arg(op1Str).arg(op2Str).arg(result, 0, 'f', 2).arg(resVar));
-            } else {
-                plainTextEdit->appendPlainText("错误：add_float指令操作数无效（需为变量/浮点/整数常量） - " + lineCmd);
-            }
-        } else {
-            plainTextEdit->appendPlainText("错误：add_float指令格式无效，正确格式：add_float 操作数1 操作数2 结果变量（如 add_float a 2.5 res）");
-        }
-        return;
-    }
-
-    if (cmdKey == "sub_float") {
-        if (cmdParts.size() == 4) {
-            QString op1Str = cmdParts[1];
-            QString op2Str = cmdParts[2];
-            QString resVar = cmdParts[3];
-
-            auto op1 = getFloatValue(op1Str);
-            auto op2 = getFloatValue(op2Str);
-            if (op1.first && op2.first) {
-                double result = op1.second - op2.second;
-                scriptFloatVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("浮点减法成功：%1 - %2 = %3（存入变量 %4，保留2位小数）")
-                                                       .arg(op1Str).arg(op2Str).arg(result, 0, 'f', 2).arg(resVar));
-            } else {
-                plainTextEdit->appendPlainText("错误：sub_float指令操作数无效（需为变量/浮点/整数常量） - " + lineCmd);
-            }
-        } else {
-            plainTextEdit->appendPlainText("错误：sub_float指令格式无效，正确格式：sub_float 操作数1 操作数2 结果变量（如 sub_float b 1.2 res）");
-        }
-        return;
-    }
-
-    if (cmdKey == "mul_float") {
-        if (cmdParts.size() == 4) {
-            QString op1Str = cmdParts[1];
-            QString op2Str = cmdParts[2];
-            QString resVar = cmdParts[3];
-
-            auto op1 = getFloatValue(op1Str);
-            auto op2 = getFloatValue(op2Str);
-            if (op1.first && op2.first) {
-                double result = op1.second * op2.second;
-                scriptFloatVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("浮点乘法成功：%1 × %2 = %3（存入变量 %4，保留2位小数）")
-                                                       .arg(op1Str).arg(op2Str).arg(result, 0, 'f', 2).arg(resVar));
-            } else {
-                plainTextEdit->appendPlainText("错误：mul_float指令操作数无效（需为变量/浮点/整数常量） - " + lineCmd);
-            }
-        } else {
-            plainTextEdit->appendPlainText("错误：mul_float指令格式无效，正确格式：mul_float 操作数1 操作数2 结果变量（如 mul_float a 3.6 res）");
-        }
-        return;
-    }
-
-    if (cmdKey == "div_float") {
-        if (cmdParts.size() == 4) {
-            QString op1Str = cmdParts[1];
-            QString op2Str = cmdParts[2];
-            QString resVar = cmdParts[3];
-
-            auto op1 = getFloatValue(op1Str);
-            auto op2 = getFloatValue(op2Str);
-            if (op1.first && op2.first) {
-                if (qFuzzyCompare(op2.second, 0.0)) {
-                    plainTextEdit->appendPlainText("错误：div_float指令除数不能为0 - " + lineCmd);
-                    return;
+                double result = 0;
+                if (cmdKey == "add_float") result = op1.second + op2.second;
+                else if (cmdKey == "sub_float") result = op1.second - op2.second;
+                else if (cmdKey == "mul_float") result = op1.second * op2.second;
+                else if (cmdKey == "div_float") {
+                    if (qFuzzyCompare(op2.second, 0.0)) {
+                        plainTextEdit->appendPlainText("错误：div_float指令除数不能为0 - " + lineCmd);
+                        return;
+                    }
+                    result = op1.second / op2.second;
                 }
-                double result = op1.second / op2.second;
+
                 scriptFloatVars[resVar] = result;
-                plainTextEdit->appendPlainText(QString("浮点除法成功：%1 ÷ %2 = %3（存入变量 %4，保留2位小数）")
-                                                       .arg(op1Str).arg(op2Str).arg(result, 0, 'f', 2).arg(resVar));
+                plainTextEdit->appendPlainText(QString("浮点%1成功：%2 %3 %4 = %5（存入变量 %6，保留2位小数）")
+                                                       .arg(cmdKey.left(3)).arg(op1Str).arg(cmdKey.left(3)).arg(op2Str).arg(result, 0, 'f', 2).arg(resVar));
             } else {
-                plainTextEdit->appendPlainText("错误：div_float指令操作数无效（需为变量/浮点/整数常量） - " + lineCmd);
+                plainTextEdit->appendPlainText("错误：" + cmdKey + "指令操作数无效（需为变量/浮点/整数常量） - " + lineCmd);
             }
         } else {
-            plainTextEdit->appendPlainText("错误：div_float指令格式无效，正确格式：div_float 操作数1 操作数2 结果变量（如 div_float 10 3.0 res）");
+            plainTextEdit->appendPlainText("错误：" + cmdKey + "指令格式无效，正确格式：" + cmdKey + " 操作数1 操作数2 结果变量（如 " + cmdKey + " a 2.5 res）");
         }
         return;
     }
 
-    // ========== 5. set/mov赋值指令（原有不变） ==========
+    // 赋值指令
     if (cmdKey == "mov" || cmdKey == "set") {
         if (cmdParts.size() == 3) {
             QString varName = cmdParts[1];
@@ -573,61 +537,44 @@ void MainWindow::execSingleLine() {
         return;
     }
 
-    // ========== 6. IF指令 + 新增ENDIF支持（核心修改） ==========
+    // ========== 2. IF/ENDIF指令 ==========
     if (cmdKey == "if") {
         if (cmdParts.size() == 4) {
             IfBlock ifBlock;
             ifBlock.startPos = currentLineStartPos;
-            ifBlock.nestedLevel = ifNestedCount++;
+            // 修复：用栈大小作为嵌套层级
+            ifBlock.nestedLevel = ifBlockStack.size() + 1;
 
             // 解析左值
             QString leftStr = cmdParts[1];
-            int leftValue;
-            if (scriptVars.contains(leftStr)) {
-                leftValue = scriptVars[leftStr];
-            } else {
-                bool ok;
-                leftValue = leftStr.toInt(&ok);
-                if (!ok) {
-                    plainTextEdit->appendPlainText("错误：if指令左值无效（非变量/非整数） - " + lineCmd);
-                    ifBlock.conditionResult = false;
-                    ifBlockStack.push(ifBlock);
-                    return;
-                }
+            int leftValue = getValue(leftStr);
+            if (leftValue == -1) {
+                plainTextEdit->appendPlainText("错误：if指令左值无效（非变量/非整数） - " + lineCmd);
+                ifBlock.conditionResult = false;
+                ifBlockStack.push(ifBlock);
+                return;
             }
 
             // 解析右值
             QString rightStr = cmdParts[3];
-            int rightValue;
-            if (scriptVars.contains(rightStr)) {
-                rightValue = scriptVars[rightStr];
-            } else {
-                bool ok;
-                rightValue = rightStr.toInt(&ok);
-                if (!ok) {
-                    plainTextEdit->appendPlainText("错误：if指令右值无效（非变量/非整数） - " + lineCmd);
-                    ifBlock.conditionResult = false;
-                    ifBlockStack.push(ifBlock);
-                    return;
-                }
+            int rightValue = getValue(rightStr);
+            if (rightValue == -1) {
+                plainTextEdit->appendPlainText("错误：if指令右值无效（非变量/非整数） - " + lineCmd);
+                ifBlock.conditionResult = false;
+                ifBlockStack.push(ifBlock);
+                return;
             }
 
             // 解析比较符
             QString op = cmdParts[2];
             bool condition = false;
-            if (op == "==") {
-                condition = (leftValue == rightValue);
-            } else if (op == "!=") {
-                condition = (leftValue != rightValue);
-            } else if (op == ">") {
-                condition = (leftValue > rightValue);
-            } else if (op == "<") {
-                condition = (leftValue < rightValue);
-            } else if (op == ">=") {
-                condition = (leftValue >= rightValue);
-            } else if (op == "<=") {
-                condition = (leftValue <= rightValue);
-            } else {
+            if (op == "==") condition = (leftValue == rightValue);
+            else if (op == "!=") condition = (leftValue != rightValue);
+            else if (op == ">") condition = (leftValue > rightValue);
+            else if (op == "<") condition = (leftValue < rightValue);
+            else if (op == ">=") condition = (leftValue >= rightValue);
+            else if (op == "<=") condition = (leftValue <= rightValue);
+            else {
                 plainTextEdit->appendPlainText("错误：if指令比较符无效，支持 ==/!=/>/</>=/<=");
                 condition = false;
             }
@@ -639,53 +586,43 @@ void MainWindow::execSingleLine() {
             plainTextEdit->appendPlainText("错误：if指令格式无效，正确格式：if 左值 比较符 右值");
             IfBlock ifBlock;
             ifBlock.conditionResult = false;
+            ifBlock.nestedLevel = ifBlockStack.size() + 1;
             ifBlockStack.push(ifBlock);
         }
         return;
     }
 
-    // 新增：ENDIF指令识别
     if (cmdKey == "endif") {
         if (ifBlockStack.isEmpty()) {
             plainTextEdit->appendPlainText("错误：endif无匹配的if指令！");
             return;
         }
         IfBlock popedBlock = ifBlockStack.pop();
-        ifNestedCount = qMax(0, ifNestedCount - 1);
         plainTextEdit->appendPlainText("endif：结束if块（嵌套层级：" + QString::number(popedBlock.nestedLevel) + "）");
         return;
     }
 
-    // 新增：if条件不成立时跳过指令（直到匹配的endif）
+    // if条件不成立时跳过指令
     if (!ifBlockStack.isEmpty()) {
         IfBlock topBlock = ifBlockStack.top();
         if (!topBlock.conditionResult) {
             plainTextEdit->appendPlainText("if条件不成立，跳过指令：" + lineCmd);
-            // 如果是嵌套if，需要计数跳过
-            if (cmdKey == "if") ifNestedCount++;
-            else if (cmdKey == "endif") ifNestedCount = qMax(0, ifNestedCount - 1);
             return;
         }
     }
 
-    // ========== 7. WHILE指令 + 新增ENDWHILE支持（核心修改） ==========
+    // ========== 3. WHILE/ENDWHILE指令 ==========
     if (cmdKey == "while") {
-        if (!isInLoop) {
-            loopStartPos = currentLineStartPos;
-            isInLoop = true;
-        }
-
         WhileBlock whileBlock;
         whileBlock.startPos = currentLineStartPos;
-        whileBlock.nestedLevel = whileNestedCount++;
+        whileBlock.nestedLevel = whileBlockStack.size() + 1;
 
         // 无限循环 while 1
         if (cmdParts.size() == 2 && cmdParts[1] == "1") {
             whileBlock.isInfinite = true;
-            whileBlock.loopCondition = true; // 无限循环条件永远成立
+            whileBlock.loopCondition = true;
             whileBlockStack.push(whileBlock);
             isInInfiniteLoop = true;
-            isInLoop = false;
             plainTextEdit->appendPlainText("进入无限循环（while 1），等待endwhile标记");
             return;
         }
@@ -696,44 +633,17 @@ void MainWindow::execSingleLine() {
             whileBlock.isInfinite = false;
             whileBlock.loopCondition = false;
             whileBlockStack.push(whileBlock);
-            isInLoop = false;
-            isInInfiniteLoop = false;
             return;
         }
 
-        // 解析条件while的左值/右值/比较符
-        QString leftStr = cmdParts[1];
-        int leftValue;
-        if (scriptVars.contains(leftStr)) {
-            leftValue = scriptVars[leftStr];
-        } else {
-            bool ok;
-            leftValue = leftStr.toInt(&ok);
-            if (!ok) {
-                plainTextEdit->appendPlainText("错误：while指令左值无效 - " + lineCmd);
-                whileBlock.loopCondition = false;
-                whileBlockStack.push(whileBlock);
-                isInLoop = false;
-                isInInfiniteLoop = false;
-                return;
-            }
-        }
-
-        QString rightStr = cmdParts[3];
-        int rightValue;
-        if (scriptVars.contains(rightStr)) {
-            rightValue = scriptVars[rightStr];
-        } else {
-            bool ok;
-            rightValue = rightStr.toInt(&ok);
-            if (!ok) {
-                plainTextEdit->appendPlainText("错误：while指令右值无效 - " + lineCmd);
-                whileBlock.loopCondition = false;
-                whileBlockStack.push(whileBlock);
-                isInLoop = false;
-                isInInfiniteLoop = false;
-                return;
-            }
+        // 解析条件
+        int leftValue = getValue(cmdParts[1]);
+        int rightValue = getValue(cmdParts[3]);
+        if (leftValue == -1 || rightValue == -1) {
+            plainTextEdit->appendPlainText("错误：while指令操作数无效（非变量/非整数） - " + lineCmd);
+            whileBlock.loopCondition = false;
+            whileBlockStack.push(whileBlock);
+            return;
         }
 
         QString op = cmdParts[2];
@@ -755,8 +665,6 @@ void MainWindow::execSingleLine() {
 
         if (!loopCondition) {
             plainTextEdit->appendPlainText("while循环条件不成立，退出循环");
-            isInLoop = false;
-            isInInfiniteLoop = false;
             // 跳过直到endwhile
             int skipPos = currentPos;
             int nested = 1;
@@ -770,18 +678,15 @@ void MainWindow::execSingleLine() {
                 if (nested == 0) {
                     currentPos = skipPos;
                     whileBlockStack.pop();
-                    whileNestedCount = qMax(0, whileNestedCount - 1);
                     break;
                 }
             }
-            return;
         } else {
             plainTextEdit->appendPlainText("while循环条件成立，进入循环体");
-            return;
         }
+        return;
     }
 
-    // 新增：ENDWHILE指令识别
     if (cmdKey == "endwhile") {
         if (whileBlockStack.isEmpty()) {
             plainTextEdit->appendPlainText("错误：endwhile无匹配的while指令！");
@@ -789,22 +694,18 @@ void MainWindow::execSingleLine() {
         }
 
         WhileBlock topBlock = whileBlockStack.top();
-        whileNestedCount = qMax(0, whileNestedCount - 1);
+        whileBlockStack.pop();
 
-        // 无限循环：跳回while起始位置
-        if (topBlock.isInfinite) {
-            plainTextEdit->appendPlainText("endwhile：无限循环跳转回while 1起始位置");
+        if (topBlock.isInfinite || topBlock.loopCondition) {
+            plainTextEdit->appendPlainText("endwhile：跳转回while指令重新判断条件");
             currentPos = topBlock.startPos;
-            return;
+        } else {
+            plainTextEdit->appendPlainText("endwhile：循环条件不成立，退出循环");
         }
-
-        // 条件循环：重新判断条件
-        plainTextEdit->appendPlainText("endwhile：跳回while指令重新判断条件");
-        currentPos = topBlock.startPos;
         return;
     }
 
-    // ========== 8. FOR指令（原有不变） ==========
+    // ========== 4. FOR指令 ==========
     if (cmdKey == "for") {
         if (cmdParts.size() == 4) {
             QString varName = cmdParts[1];
@@ -829,7 +730,6 @@ void MainWindow::execSingleLine() {
             if (loopCount > loopMaxCount) {
                 plainTextEdit->appendPlainText("for循环执行完毕，退出循环");
                 isInLoop = false;
-                isInInfiniteLoop = false;
                 loopCount = 0;
                 loopMaxCount = 0;
                 loopStartPos = 0;
@@ -846,30 +746,28 @@ void MainWindow::execSingleLine() {
         return;
     }
 
-    // ========== 9. 原有循环跳转逻辑（兼容旧脚本） ==========
-    if ((isInLoop || isInInfiniteLoop) && currentPos >= fullScript.length() && loopStartPos > 0) {
-        currentPos = loopStartPos;
-        plainTextEdit->appendPlainText((isInInfiniteLoop ? "无限循环" : "普通循环") + QString("一轮执行完毕，跳转回循环起始位置"));
+    // ========== 5. Modbus核心指令 ==========
+    if (lineCmd == "connect") {
+        connectToPLC();
         return;
     }
 
-    // ========== 10. Modbus相关指令（原有不变） ==========
-    auto getValue = [this](const QString &str) -> int {
-        if (scriptVars.contains(str)) {
-            return scriptVars[str];
+    if (cmdKey == "setip") {
+        if (cmdParts.size() == 2) {
+            IP = cmdParts[1].trimmed();
+            modbusClient->setConnectionParameter(QModbusDevice::NetworkAddressParameter, IP);
+            plainTextEdit->appendPlainText("IP已更新为: " + IP);
+        } else {
+            plainTextEdit->appendPlainText("错误：setip指令格式无效，正确格式：setip 目标IP");
         }
-        bool ok;
-        int val = str.toInt(&ok);
-        return ok ? val : -1;
-    };
+        return;
+    }
 
-    if (lineCmd == "connect") {
-        connectToPLC();
-    } else if (cmdKey == "read") {
+    if (cmdKey == "read") {
         if (cmdParts.size() == 3) {
             int start = getValue(cmdParts[1]);
             int count = getValue(cmdParts[2]);
-            if (start != -1 && count != -1) {
+            if (start != -1 && count != -1 && start >= 0 && count > 0) {
                 readIO(start, count);
             } else {
                 plainTextEdit->appendPlainText("错误：read指令参数无效（非变量/非有效整数）");
@@ -877,30 +775,20 @@ void MainWindow::execSingleLine() {
         } else {
             plainTextEdit->appendPlainText("错误：read指令格式无效，正确格式：read 起始地址 数量");
         }
-    } else if (cmdKey == "read_to") {
+        return;
+    }
+
+    if (cmdKey == "read_to") {
         if (cmdParts.size() == 3) {
-            QString addrStr = cmdParts[1];
-            int startAddr = -1;
-            bool addrOk = false;
-            if (scriptVars.contains(addrStr)) {
-                startAddr = scriptVars[addrStr];
-                addrOk = true;
-            } else {
-                startAddr = addrStr.toInt(&addrOk);
-            }
-            if (!addrOk || startAddr < 0) {
-                plainTextEdit->appendPlainText("错误：read_to指令起始地址无效（非有效整数/变量或地址为负） - " + lineCmd);
+            int startAddr = getValue(cmdParts[1]);
+            QString varName = cmdParts[2].trimmed();
+            if (startAddr == -1 || startAddr < 0 || varName.isEmpty()) {
+                plainTextEdit->appendPlainText("错误：read_to指令参数无效（地址≥0，变量名不能为空） - " + lineCmd);
                 return;
             }
 
-            QString varName = cmdParts[2];
-            if (varName.isEmpty()) {
-                plainTextEdit->appendPlainText("错误：read_to指令变量名不能为空 - " + lineCmd);
-                return;
-            }
-
-            if (!modbusClient || modbusClient->state() != QModbusDevice::ConnectedState) {
-                plainTextEdit->appendPlainText("错误：Modbus未连接或客户端无效，无法执行read_to操作");
+            if (modbusClient->state() != QModbusDevice::ConnectedState) {
+                plainTextEdit->appendPlainText("错误：PLC未连接，无法执行read_to操作");
                 return;
             }
 
@@ -930,31 +818,152 @@ void MainWindow::execSingleLine() {
         } else {
             plainTextEdit->appendPlainText("错误：read_to指令格式无效，正确格式：read_to 起始地址 变量名（如 read_to 0 plc_val）");
         }
-    } else if (cmdKey == "setip") {
-        if (cmdParts.size() == 2) {
-            IP = cmdParts[1].trimmed();
-            modbusClient->setConnectionParameter(QModbusDevice::NetworkAddressParameter, IP);
-            plainTextEdit->appendPlainText("IP已更新为: " + IP);
-        } else {
-            plainTextEdit->appendPlainText("错误：setip指令格式无效，正确格式：setip 目标IP");
-        }
-    } else if (cmdKey == "write") {
+        return;
+    }
+
+    if (cmdKey == "write") {
         if (cmdParts.size() == 3) {
             int start = getValue(cmdParts[1]);
             int value = getValue(cmdParts[2]);
-            if (start != -1 && value != -1) {
+            if (start != -1 && value != -1 && start >= 0) {
                 QVector<quint16> values;
                 values.append(static_cast<quint16>(value));
                 writeIO(start, values);
             } else {
-                plainTextEdit->appendPlainText("错误：write指令参数无效（非变量/非有效整数）");
+                plainTextEdit->appendPlainText("错误：write指令参数无效（非变量/非有效整数，地址≥0）");
             }
         } else {
             plainTextEdit->appendPlainText("错误：write指令格式无效，正确格式：write 起始地址 数值");
         }
-    } else {
-        plainTextEdit->appendPlainText("警告：未知指令，跳过发送 - " + lineCmd);
+        return;
     }
+
+    if (cmdKey == "write_coil") {
+        if (cmdParts.size() == 3) {
+            int addr = getValue(cmdParts[1]);
+            int val = getValue(cmdParts[2]);
+            if (addr != -1 && addr >= 0 && (val == 0 || val == 1)) {
+                writeCoil(addr, val == 1);
+            } else {
+                plainTextEdit->appendPlainText("错误：write_coil指令参数无效（地址≥0，值只能是 0 或 1）");
+            }
+        } else {
+            plainTextEdit->appendPlainText("错误：write_coil指令格式无效，正确格式：write_coil 线圈地址 0/1（如 write_coil 0 1）");
+        }
+        return;
+    }
+
+    // ========== 修复：read_di指令（独立解析） ==========
+    if (cmdKey == "read_di") {
+        if (cmdParts.size() == 3) {
+            int start = getValue(cmdParts[1]);
+            bool isCountNumber = false;
+            int count = cmdParts[2].toInt(&isCountNumber);
+
+            // 批量读取模式
+            if (isCountNumber && start != -1 && count != -1 && start >= 0 && count > 0) {
+                readDiscreteInput(start, count);
+            }
+                // 读取到变量模式
+            else {
+                QString varName = cmdParts[2].trimmed();
+                if (start != -1 && start >= 0 && !varName.isEmpty()) {
+                    if (modbusClient->state() != QModbusDevice::ConnectedState) {
+                        plainTextEdit->appendPlainText("错误：PLC未连接，无法执行read_di到变量操作");
+                        return;
+                    }
+                    QModbusDataUnit readUnit(QModbusDataUnit::DiscreteInputs, start, 1);
+                    QModbusReply *reply = modbusClient->sendReadRequest(readUnit, 1);
+                    if (!reply) {
+                        plainTextEdit->appendPlainText("错误：read_di到变量请求失败：" + modbusClient->errorString());
+                        return;
+                    }
+                    connect(reply, &QModbusReply::finished, this, [this, reply, start, varName]() {
+                        if (reply->error() != QModbusDevice::NoError) {
+                            plainTextEdit->appendPlainText("错误：read_di读取失败：" + reply->errorString() + " - 地址" + QString::number(start));
+                        } else {
+                            const QModbusDataUnit unit = reply->result();
+                            if (unit.valueCount() > 0) {
+                                int diValue = unit.value(0) != 0 ? 1 : 0;
+                                scriptVars[varName] = diValue;
+                                plainTextEdit->appendPlainText(QString("read_di读取成功：地址%1 = %2（存入变量%3）")
+                                                                       .arg(start).arg(diValue).arg(varName));
+                            } else {
+                                plainTextEdit->appendPlainText("错误：read_di读取结果为空 - 地址" + QString::number(start));
+                            }
+                        }
+                        reply->deleteLater();
+                    });
+                } else {
+                    plainTextEdit->appendPlainText("错误：read_di指令参数无效（地址需≥0，变量名不能为空）");
+                }
+            }
+        } else {
+            plainTextEdit->appendPlainText("错误：read_di指令格式无效，正确格式：\n1. 批量读取：read_di 起始地址 数量\n2. 读取到变量：read_di 起始地址 变量名");
+        }
+        return;
+    }
+
+    // ========== 修复：read_coil指令（独立解析） ==========
+    if (cmdKey == "read_coil") {
+        if (cmdParts.size() == 3) {
+            int start = getValue(cmdParts[1]);
+            bool isCountNumber = false;
+            int count = cmdParts[2].toInt(&isCountNumber);
+
+            // 批量读取模式
+            if (isCountNumber && start != -1 && count != -1 && start >= 0 && count > 0) {
+                readCoil(start, count);
+            }
+                // 读取到变量模式
+            else {
+                QString varName = cmdParts[2].trimmed();
+                if (start != -1 && start >= 0 && !varName.isEmpty()) {
+                    if (modbusClient->state() != QModbusDevice::ConnectedState) {
+                        plainTextEdit->appendPlainText("错误：PLC未连接，无法执行read_coil到变量操作");
+                        return;
+                    }
+                    QModbusDataUnit readUnit(QModbusDataUnit::Coils, start, 1);
+                    QModbusReply *reply = modbusClient->sendReadRequest(readUnit, 1);
+                    if (!reply) {
+                        plainTextEdit->appendPlainText("错误：read_coil到变量请求失败：" + modbusClient->errorString());
+                        return;
+                    }
+                    connect(reply, &QModbusReply::finished, this, [this, reply, start, varName]() {
+                        if (reply->error() != QModbusDevice::NoError) {
+                            plainTextEdit->appendPlainText("错误：read_coil读取失败：" + reply->errorString() + " - 地址" + QString::number(start));
+                        } else {
+                            const QModbusDataUnit unit = reply->result();
+                            if (unit.valueCount() > 0) {
+                                int coilValue = unit.value(0) != 0 ? 1 : 0;
+                                scriptVars[varName] = coilValue;
+                                plainTextEdit->appendPlainText(QString("read_coil读取成功：地址%1 = %2（存入变量%3）")
+                                                                       .arg(start).arg(coilValue).arg(varName));
+                            } else {
+                                plainTextEdit->appendPlainText("错误：read_coil读取结果为空 - 地址" + QString::number(start));
+                            }
+                        }
+                        reply->deleteLater();
+                    });
+                } else {
+                    plainTextEdit->appendPlainText("错误：read_coil指令参数无效（地址需≥0，变量名不能为空）");
+                }
+            }
+        } else {
+            plainTextEdit->appendPlainText("错误：read_coil指令格式无效，正确格式：\n1. 批量读取：read_coil 起始地址 数量\n2. 读取到变量：read_coil 起始地址 变量名");
+        }
+        return;
+    }
+
+    // ========== 6. 循环跳转逻辑 ==========
+    if ((isInLoop || isInInfiniteLoop) && currentPos >= fullScript.length() && loopStartPos > 0) {
+        currentPos = loopStartPos;
+        plainTextEdit->appendPlainText((isInInfiniteLoop ? "无限循环" : "普通循环") + QString("一轮执行完毕，跳转回循环起始位置"));
+        return;
+    }
+
+    // ========== 7. 未知指令 ==========
+    plainTextEdit->appendPlainText("警告：未知指令，跳过发送 - " + lineCmd);
 }
 
 void MainWindow::callAiApiGenerateScript(const QString &aiPrompt)
@@ -979,6 +988,8 @@ void MainWindow::callAiApiGenerateScript(const QString &aiPrompt)
     - for循环：for 变量名 起始值 结束值 → 指令块 → endfor（必须配对）
     - while条件循环：while 左值 比较符 右值 → 指令块 → endwhile（必须配对）
     - 无限循环：while 1 → 指令块 → endwhile（必须配对使用endwhile结束）
+12. 线圈操作：write_coil 地址 0/1（如 write_coil 0 1）、read_coil 地址 变量名（如 read_coil 0 coil0）
+13. 离散输入：read_di 地址 变量名（如 read_di 0 di0）
 禁止生成任何不符合上述规范的内容，直接返回脚本内容即可，无其他文字说明。
 )";
 
@@ -1081,5 +1092,110 @@ void MainWindow::callAiApiGenerateScript(const QString &aiPrompt)
 
         execTimer->start();
         plainTextEdit->appendPlainText("=== AI脚本已自动启动执行 ===");
+    });
+}
+
+
+void MainWindow::writeCoil(int coilAddress, bool value)
+{
+    // 在界面上显示正在尝试写入的线圈地址和值
+    plainTextEdit->appendPlainText("尝试写入线圈地址 " + QString::number(coilAddress) + " 的值: " + (value ? "1" : "0"));
+
+    // 检查Modbus设备连接状态，如果未连接则返回
+    if (modbusClient->state() != QModbusDevice::ConnectedState) {
+        plainTextEdit->appendPlainText("PLC未连接，当前状态: " + QString::number(modbusClient->state()));
+        return;
+    }
+
+    // 创建Modbus数据单元，指定为线圈类型，设置起始地址和数量
+    // 线圈（Coils）对应 Modbus 功能码 05（单线圈写入）
+    QModbusDataUnit writeUnit(QModbusDataUnit::Coils, coilAddress, 1);
+    writeUnit.setValue(0, value ? 0xFF00 : 0x0000); // 线圈值：1 对应 0xFF00，0 对应 0x0000
+
+    QModbusReply *reply = modbusClient->sendWriteRequest(writeUnit, 1); // 注意从站地址
+    if (!reply) {
+        plainTextEdit->appendPlainText("写入线圈请求失败: " + modbusClient->errorString());
+        return;
+    }
+
+    connect(reply, &QModbusReply::finished, this, [this, reply, coilAddress, value]() {
+        if (reply->error() != QModbusDevice::NoError) {
+            plainTextEdit->appendPlainText("写入线圈失败: " + reply->errorString());
+        } else {
+            plainTextEdit->appendPlainText("写入线圈成功：地址 " + QString::number(coilAddress) + " = " + (value ? "1" : "0"));
+        }
+        reply->deleteLater();
+    });
+}
+
+void MainWindow::readDiscreteInput(int startAddress, int quantity)
+{
+    plainTextEdit->appendPlainText("尝试读取离散输入地址 " + QString::number(startAddress) +
+                                   " 的 " + QString::number(quantity) + " 个点位");
+
+    if (!modbusClient || modbusClient->state() != QModbusDevice::ConnectedState) {
+        plainTextEdit->appendPlainText("错误：PLC未连接，无法读取离散输入！");
+        return;
+    }
+
+    // 离散输入（Discrete Inputs）对应Modbus功能码02
+    QModbusDataUnit readUnit(QModbusDataUnit::DiscreteInputs, startAddress, quantity);
+    QModbusReply *reply = modbusClient->sendReadRequest(readUnit, 1); // 从站地址需匹配PLC
+
+    if (!reply) {
+        plainTextEdit->appendPlainText("读取离散输入请求失败: " + modbusClient->errorString());
+        return;
+    }
+
+    connect(reply, &QModbusReply::finished, this, [this, reply, startAddress]() {
+        if (reply->error() != QModbusDevice::NoError) {
+            plainTextEdit->appendPlainText("读取离散输入失败: " + reply->errorString());
+        } else {
+            const QModbusDataUnit unit = reply->result();
+            for (uint i = 0; i < unit.valueCount(); i++) {
+                int addr = startAddress + i;
+                // 离散输入值：0=关闭，非0=开启（通常用1表示）
+                int value = unit.value(i) != 0 ? 1 : 0;
+                plainTextEdit->appendPlainText(QString("离散输入 %1 值: %2（%3）")
+                                                       .arg(addr).arg(value).arg(value ? "开启" : "关闭"));
+            }
+        }
+        reply->deleteLater();
+    });
+}
+
+// 读取线圈（对应AB PLC物理输出点，可读可写）
+void MainWindow::readCoil(int startAddress, int quantity)
+{
+    plainTextEdit->appendPlainText("尝试读取线圈地址 " + QString::number(startAddress) +
+                                   " 的 " + QString::number(quantity) + " 个点位");
+
+    if (!modbusClient || modbusClient->state() != QModbusDevice::ConnectedState) {
+        plainTextEdit->appendPlainText("错误：PLC未连接，无法读取线圈！");
+        return;
+    }
+
+    // 线圈（Coils）对应Modbus功能码01
+    QModbusDataUnit readUnit(QModbusDataUnit::Coils, startAddress, quantity);
+    QModbusReply *reply = modbusClient->sendReadRequest(readUnit, 1);
+
+    if (!reply) {
+        plainTextEdit->appendPlainText("读取线圈请求失败: " + modbusClient->errorString());
+        return;
+    }
+
+    connect(reply, &QModbusReply::finished, this, [this, reply, startAddress]() {
+        if (reply->error() != QModbusDevice::NoError) {
+            plainTextEdit->appendPlainText("读取线圈失败: " + reply->errorString());
+        } else {
+            const QModbusDataUnit unit = reply->result();
+            for (uint i = 0; i < unit.valueCount(); i++) {
+                int addr = startAddress + i;
+                int value = unit.value(i) != 0 ? 1 : 0;
+                plainTextEdit->appendPlainText(QString("线圈 %1 值: %2（%3）")
+                                                       .arg(addr).arg(value).arg(value ? "开启" : "关闭"));
+            }
+        }
+        reply->deleteLater();
     });
 }

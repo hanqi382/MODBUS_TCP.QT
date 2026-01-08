@@ -481,6 +481,6 @@ F:/project/computer/c/QT/DEMO0/mainwindow.h
  mdp:F:/path/QT/6.10.1/mingw_64/include/QtWidgets/qwidget.h
  mdp:F:/project/computer/c/QT/DEMO0/cmake-build-debug/DEMO0_autogen/moc_predefs.h
  mdp:F:/project/computer/c/QT/DEMO0/mainwindow.h
+F:/project/computer/c/QT/DEMO0/main.cpp
 F:/project/computer/c/QT/DEMO0/mainwindow.cpp
  uic:./ui_mainwindow.h
-F:/project/computer/c/QT/DEMO0/main.cpp

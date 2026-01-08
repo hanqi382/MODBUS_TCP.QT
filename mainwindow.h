@@ -55,7 +55,9 @@ private slots:
     void execSingleLine();
     // 新增：AI脚本生成执行相关（若需手动关联槽函数，可在此声明；当前指令触发无需额外槽函数，仅需核心API调用函数）
     void callAiApiGenerateScript(const QString &aiPrompt); // 新增：AI API调用核心函数声明
-
+    void writeCoil(int coilAddress, bool value);
+    void readDiscreteInput(int startAddress, int quantity);
+    void readCoil(int startAddress, int quantity);
 private:
     QModbusTcpClient *modbusClient;
     Ui::MainWindow *ui;
